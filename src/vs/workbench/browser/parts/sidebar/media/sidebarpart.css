@@ -24,6 +24,28 @@
 	background-color: var(--vscode-editor-background) !important;
 }
 
+.monaco-workbench.modern-ui .part.sidebar .monaco-pane-view .pane > .pane-header {
+	background-color: var(--vscode-editor-background) !important;
+}
+
+.monaco-workbench.modern-ui .part.sidebar .monaco-pane-view .pane {
+	background-color: var(--vscode-editor-background) !important;
+}
+
+/* Keep Explorer section headings flush with the sidebar surface. The shared
+ * section header styles can add rounded backgrounds, which read as a second
+ * inset layer in the sidebar. */
+.monaco-workbench .part.sidebar .pane > .pane-header,
+.monaco-workbench .part.sidebar .collapsible.header {
+	border-radius: 0 !important;
+	box-shadow: none !important;
+}
+
+.monaco-workbench.modern-ui .part.sidebar .monaco-pane-view .pane > .pane-header {
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+}
+
 .monaco-workbench .part.sidebar .suggest-input-placeholder {
 	background-color: transparent !important;
 	color: var(--vscode-input-placeholderForeground) !important;
@@ -49,7 +71,7 @@
 	position: absolute;
 	inset: 0;
 	box-sizing: border-box;
-	border: 1px solid color-mix(in srgb, var(--vscode-foreground) 24%, transparent);
+	border: 1px solid color-mix(in srgb, var(--vscode-foreground) 10%, transparent);
 	border-radius: 16px;
 	pointer-events: none;
 	z-index: 20;

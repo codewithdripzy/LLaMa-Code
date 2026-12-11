@@ -517,6 +517,7 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 		this.titleBarToolBarOverflowScheduler = this._register(new AnimationFrameScheduler(this.rootContainer, () => this.updateTitleBarToolBarOverflow()));
 
 		this.leftContent = append(this.rootContainer, $('.titlebar-left'));
+		append(this.leftContent, $('.meta-ai-titlebar-logo', { 'aria-hidden': 'true' }));
 		this.centerContent = append(this.rootContainer, $('.titlebar-center'));
 		this.rightContent = append(this.rootContainer, $('.titlebar-right'));
 

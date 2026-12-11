@@ -2060,6 +2060,12 @@ have to be updated for changes to the rules above, or to support more deeply nes
 	display: none;
 }
 
+.interactive-session .chat-secondary-toolbar li.chat-session-target-picker-item,
+.interactive-session .chat-secondary-toolbar li.agent-host-chat-input-picker-host-mode,
+.interactive-session .chat-secondary-toolbar li:has(a.tunnel-host-toggle) {
+	display: none;
+}
+
 .interactive-session .chat-secondary-toolbar .chat-responsive-picker-container {
 	display: flex;
 	align-items: center;

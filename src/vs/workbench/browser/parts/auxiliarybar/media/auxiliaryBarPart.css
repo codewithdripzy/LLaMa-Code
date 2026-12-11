@@ -76,6 +76,11 @@
 	left: 5px; /* place icon in center */
 }
 
+/* The active Chat tab button sits in the auxiliary bar title. */
+.monaco-workbench .part.auxiliarybar.pane-composite-part > .composite.title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked .active-item-indicator {
+	background-color: var(--vscode-editor-background) !important;
+}
+
 .monaco-workbench:where(:not(.modern-ui.modern-ui-connected-editor-tabs:not(.agent-sessions-workbench))) .part.auxiliarybar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked:not(:focus) .active-item-indicator:before,
 .monaco-workbench:where(:not(.modern-ui.modern-ui-connected-editor-tabs:not(.agent-sessions-workbench))) .part.auxiliarybar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked.clicked:focus .active-item-indicator:before {
 	border-top-color: var(--vscode-panelTitle-activeBorder) !important;

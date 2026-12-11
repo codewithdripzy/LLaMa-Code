@@ -72,6 +72,10 @@
 	align-items: center;
 }
 
+.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left {
+	padding-inline: 8px;
+}
+
 .monaco-workbench .part.titlebar > .titlebar-container.has-center > .titlebar-left {
 	order: 0;
 	width: 20%;
@@ -375,6 +379,14 @@
 	z-index: 2500;
 	flex-shrink: 0;
 	order: 1;
+}
+
+.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .meta-ai-titlebar-logo {
+	width: 36px;
+	height: 36px;
+	flex: 0 0 36px;
+	align-self: center;
+	background: url('../../../../contrib/welcomeGettingStarted/browser/media/meta-ai-logo.svg') center / 24px no-repeat;
 }
 
 .monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .window-appicon:not(.codicon) {
