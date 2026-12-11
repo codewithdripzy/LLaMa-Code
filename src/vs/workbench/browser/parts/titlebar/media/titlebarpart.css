@@ -570,6 +570,17 @@
 	display: flex;
 }
 
+/* Keep the account/sign-in action as a pill and show its forward affordance. */
+.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-right > .action-toolbar-container .monaco-action-bar .action-item:has(.codicon-account) > .action-label {
+	border-radius: 999px;
+	padding-inline: 10px;
+}
+
+.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-right > .action-toolbar-container .monaco-action-bar .action-item:has(.codicon-account) > .action-label::after {
+	content: '→';
+	margin-left: 6px;
+}
+
 .monaco-workbench .part.titlebar > .titlebar-container > .titlebar-right > .action-toolbar-container .monaco-action-bar .badge {
 	margin-left: 8px;
 	display: flex;

@@ -556,7 +556,8 @@ export class RemoteStatusIndicator extends Disposable implements IWorkbenchContr
 			}
 		}
 
-		this.renderRemoteStatusIndicator(RemoteStatusIndicator.DEFAULT_REMOTE_STATUS_LABEL, nls.localize('noHost.tooltip', "Open a Remote Window"));
+		this.remoteStatusEntry?.dispose();
+		this.remoteStatusEntry = undefined;
 		return;
 	}
 

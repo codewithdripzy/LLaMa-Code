@@ -770,6 +770,14 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 				actions.primary.push(new Separator());
 			}
 
+			// --- Activity actions (sign-in / manage) beside the search pill.
+			if (this.activityActionsEnabled) {
+				if (isAccountsActionVisible(this.storageService)) {
+					actions.primary.push(ACCOUNTS_ACTIVITY_TILE_ACTION);
+				}
+				actions.primary.push(GLOBAL_ACTIVITY_TITLE_ACTION);
+			}
+
 			// --- Editor Actions
 			if (this.editorActionsEnabled) {
 				this.editorActionsChangeDisposable.clear();
@@ -803,15 +811,6 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 					trailingGroups,
 					actions
 				);
-			}
-
-			// --- Activity Actions (always at the end)
-			if (this.activityActionsEnabled) {
-				if (isAccountsActionVisible(this.storageService)) {
-					actions.primary.push(ACCOUNTS_ACTIVITY_TILE_ACTION);
-				}
-
-				actions.primary.push(GLOBAL_ACTIVITY_TITLE_ACTION);
 			}
 
 			this.actionToolBar.setActions(prepareActions(actions.primary), prepareActions(actions.secondary));
