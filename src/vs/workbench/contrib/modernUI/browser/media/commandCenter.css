@@ -36,23 +36,23 @@
 
 /* Keep the replacement search control visibly pill-shaped after the unified
  * agents bar initializes, with the same tighter inset as the regular search. */
-.modern-ui .agent-status-enabled .agent-status-pill,
-.modern-ui .unified-agents-bar .agent-status-pill {
+.agent-status-enabled .command-center .agent-status-pill,
+.unified-agents-bar .command-center .agent-status-pill {
 	background-color: var(--vscode-commandCenter-background, var(--vscode-input-background)) !important;
 	border-color: color-mix(in srgb, var(--vscode-commandCenter-foreground) 22%, transparent);
 	border-radius: 9999px !important;
 	padding-inline: 8px;
 }
 
-.modern-ui .agent-status-enabled .agent-status-pill .agent-status-input-area,
-.modern-ui .unified-agents-bar .agent-status-pill .agent-status-input-area {
+.agent-status-enabled .command-center .agent-status-pill .agent-status-input-area,
+.unified-agents-bar .command-center .agent-status-pill .agent-status-input-area {
 	background-color: transparent !important;
 	border-radius: 9999px !important;
 }
 
 /* The sparkle dropdown is a chat-mode toggle inside the search control. */
-.modern-ui .agent-status-enabled .agent-status-badge-section.sparkle,
-.modern-ui .unified-agents-bar .agent-status-badge-section.sparkle {
+.agent-status-enabled .command-center .agent-status-badge-section.sparkle,
+.unified-agents-bar .command-center .agent-status-badge-section.sparkle {
 	display: none !important;
 }
 

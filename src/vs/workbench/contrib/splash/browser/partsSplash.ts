@@ -74,6 +74,7 @@ export class PartsSplash {
 
 	private _savePartsSplash() {
 		const theme = this._themeService.getBaseColorTheme();
+		const activityBarSurface = Color.Format.CSS.formatHex(theme.getColor(editorBackground) || themes.WORKBENCH_BACKGROUND(theme));
 		const modernUIShellBackground = theme.getColor(themes.MODERN_UI_SHELL_BACKGROUND);
 		const modernUIInactiveShellBackground = theme.getColor(themes.MODERN_UI_INACTIVE_SHELL_BACKGROUND);
 
@@ -82,15 +83,15 @@ export class PartsSplash {
 			baseTheme: getThemeTypeSelector(theme.type),
 			colorInfo: {
 				foreground: theme.getColor(foreground)?.toString(),
-				background: Color.Format.CSS.formatHex(theme.getColor(editorBackground) || themes.WORKBENCH_BACKGROUND(theme)),
+				background: activityBarSurface,
 				editorBackground: theme.getColor(editorBackground)?.toString(),
 				titleBarBackground: theme.getColor(themes.TITLE_BAR_ACTIVE_BACKGROUND)?.makeOpaque(themes.WORKBENCH_BACKGROUND(theme)).toString(),
 				titleBarInactiveBackground: theme.getColor(themes.TITLE_BAR_INACTIVE_BACKGROUND)?.makeOpaque(themes.WORKBENCH_BACKGROUND(theme)).toString(),
 				titleBarBorder: theme.getColor(themes.TITLE_BAR_BORDER)?.toString(),
-				activityBarBackground: theme.getColor(themes.ACTIVITY_BAR_BACKGROUND)?.toString(),
+				activityBarBackground: activityBarSurface,
 				activityBarBorder: theme.getColor(themes.ACTIVITY_BAR_BORDER)?.toString(),
-				modernActivityBarBackground: theme.getColor(themes.MODERN_ACTIVITY_BAR_BACKGROUND)?.toString(),
-				modernActivityBarInactiveBackground: theme.getColor(themes.MODERN_ACTIVITY_BAR_INACTIVE_BACKGROUND)?.toString(),
+				modernActivityBarBackground: activityBarSurface,
+				modernActivityBarInactiveBackground: activityBarSurface,
 				modernActivityBarBorder: theme.getColor(themes.MODERN_ACTIVITY_BAR_BORDER)?.toString(),
 				modernPanelBorder: theme.getColor(themes.MODERN_PANEL_BORDER)?.toString(),
 				modernUIShellBackground: modernUIShellBackground?.makeOpaque(themes.WORKBENCH_BACKGROUND(theme)).toString(),

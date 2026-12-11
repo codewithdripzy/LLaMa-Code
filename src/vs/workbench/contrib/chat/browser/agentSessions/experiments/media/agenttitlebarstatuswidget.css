@@ -45,6 +45,24 @@
 	color: var(--vscode-commandCenter-foreground);
 }
 
+/* Keep the replacement search surface consistent with the regular Command
+ * Center, including compact mode after the agent widget initializes. */
+body.agent-status-enabled .command-center .agent-status-pill,
+body.unified-agents-bar .command-center .agent-status-pill {
+	box-sizing: border-box;
+	min-height: 36px;
+	border-radius: 9999px !important;
+	padding-inline: 8px !important;
+	background-color: var(--vscode-commandCenter-background, var(--vscode-input-background)) !important;
+	border-color: var(--vscode-commandCenter-inactiveBorder, var(--vscode-widget-border)) !important;
+}
+
+/* Remove the chat-mode toggle from the search pill. */
+body.agent-status-enabled .command-center .agent-status-badge-section.sparkle,
+body.unified-agents-bar .command-center .agent-status-badge-section.sparkle {
+	display: none !important;
+}
+
 /* Pill - shared styles */
 .agent-status-pill {
 	display: flex;

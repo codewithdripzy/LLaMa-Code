@@ -33,7 +33,7 @@
 }
 
 .monaco-workbench .part.auxiliarybar > .title {
-	background-color: var(--vscode-sideBarTitle-background);
+	background-color: var(--vscode-editor-background);
 }
 
 .monaco-workbench .part.auxiliarybar > .title > .title-label {

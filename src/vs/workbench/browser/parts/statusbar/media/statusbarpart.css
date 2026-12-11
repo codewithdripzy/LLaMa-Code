@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 .monaco-workbench .part.statusbar {
+	background-color: var(--vscode-editor-background) !important;
 	box-sizing: border-box;
 	cursor: default;
 	width: 100%;

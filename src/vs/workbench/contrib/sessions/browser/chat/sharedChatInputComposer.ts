@@ -19,9 +19,7 @@ import { isEqual } from '../../../../../base/common/resources.js';
 import { ThemeIcon } from '../../../../../base/common/themables.js';
 import { URI } from '../../../../../base/common/uri.js';
 import { localize } from '../../../../../nls.js';
-import { MenuEntryActionViewItem } from '../../../../../platform/actions/browser/menuEntryActionViewItem.js';
 import { HiddenItemStrategy, MenuWorkbenchToolBar } from '../../../../../platform/actions/browser/toolbar.js';
-import { MenuId, MenuItemAction } from '../../../../../platform/actions/common/actions.js';
 import { IContextKey, IContextKeyService, RawContextKey } from '../../../../../platform/contextkey/common/contextkey.js';
 import { IInstantiationService } from '../../../../../platform/instantiation/common/instantiation.js';
 import { ServiceCollection } from '../../../../../platform/instantiation/common/serviceCollection.js';
@@ -34,9 +32,7 @@ import { IChatSubmitRequestHandlerService } from '../../../chat/browser/chatSubm
 import { combineVoiceInput } from '../../../chat/browser/voiceClient/voiceInputUtils.js';
 import { ChatDynamicVariableModel } from '../../../chat/browser/attachments/chatDynamicVariables.js';
 import { getDynamicVariablesForWidget, getSelectedToolAndToolSetsForWidget } from '../../../chat/browser/attachments/chatVariables.js';
-import { createChatInputToolbarContext } from '../../../chat/browser/actions/chatExecuteActions.js';
 import { IChatWidget } from '../../../chat/browser/chat.js';
-import { compactCodiconsIn } from '../../../chat/browser/chatIcons.js';
 import { ChatWidget } from '../../../chat/browser/widget/chatWidget.js';
 import { ChatInputNoticeHost } from '../../../chat/browser/widget/input/chatInputNoticeHost.js';
 import { IChatInputHostModelSelection } from '../../../chat/browser/widget/input/chatInputPart.js';
@@ -105,41 +101,6 @@ interface IClientSlashCommand {
 
 /** The input editor's padding, matching the composer's text inset and minimum height. */
 const COMPOSER_INPUT_EDITOR_PADDING = { top: 8, bottom: 2 };
-
-/** A status indicator in the composer's controls row; icon-only items use the compact control box. */
-class ComposerStatusActionViewItem extends MenuEntryActionViewItem {
-	private _compactCodiconClass: string | undefined;
-
-	override render(container: HTMLElement): void {
-		super.render(container);
-		this._updateIconPresentation();
-	}
-
-	protected override updateClass(): void {
-		if (this._compactCodiconClass) {
-			this.label?.classList.remove(this._compactCodiconClass);
-			this._compactCodiconClass = undefined;
-		}
-		super.updateClass();
-		this._updateIconPresentation();
-	}
-
-	private _updateIconPresentation(): void {
-		const label = this.label;
-		const rendersIcon = !!label && (label.classList.contains('codicon') || label.classList.contains('icon'));
-		this.element?.classList.toggle('new-chat-status-icon-action', rendersIcon);
-		if (rendersIcon && this.element && label.classList.contains('codicon')) {
-			const before = this._getCodiconClass();
-			compactCodiconsIn(this.element);
-			const after = this._getCodiconClass();
-			this._compactCodiconClass = after !== before ? after : undefined;
-		}
-	}
-
-	private _getCodiconClass(): string | undefined {
-		return this.label ? [...this.label.classList].find(className => className.startsWith('codicon-') && !className.startsWith('codicon-modifier-')) : undefined;
-	}
-}
 
 /** The separator between repository controls, styled per composer layout. */
 class RepositoryConfigSeparatorActionViewItem extends ActionViewItem {

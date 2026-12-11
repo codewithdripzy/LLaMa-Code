@@ -4,10 +4,22 @@
  *--------------------------------------------------------------------------------------------*/
 
 .monaco-workbench .part.activitybar {
+	background-color: var(--vscode-editor-background) !important;
 	width: var(--activity-bar-width, 48px);
 	height: 100%;
 	border: 0 !important;
 	box-shadow: none !important;
+}
+
+/* Match the exposed window/workbench shell around the activity rail to the
+ * rail itself so the outer edge reads as one continuous surface. */
+body,
+.monaco-workbench {
+	background-color: var(--vscode-editor-background) !important;
+}
+
+.monaco-workbench .part.activitybar > .content {
+	background-color: var(--vscode-editor-background) !important;
 }
 
 /* Activity Bar - shadow when sidebar is hidden or on the right */

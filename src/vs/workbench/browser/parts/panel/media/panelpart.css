@@ -8,6 +8,10 @@
 	visibility: hidden !important;
 }
 
+.monaco-workbench .part.panel {
+	background-color: color-mix(in srgb, var(--vscode-editor-background) 96%, var(--vscode-foreground) 4%);
+}
+
 .monaco-workbench .part.panel.bottom .composite.title {
 	border-top-width: 1px;
 	border-top-style: solid;
