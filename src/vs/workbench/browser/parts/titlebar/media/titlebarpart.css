@@ -331,6 +331,28 @@
 	box-shadow: none !important;
 }
 
+/* The Search control is the full Command Center cluster, including its attached
+ * chat and dropdown actions. Keep the entire cluster pill-shaped with room at
+ * both ends, rather than rounding only the inner search label. */
+.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center > .monaco-toolbar > .monaco-action-bar > .actions-container > .action-item.command-center-center {
+	box-sizing: border-box;
+	min-height: 44px;
+	height: 44px;
+	padding: 0 16px !important;
+	border-radius: 9999px !important;
+}
+
+.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center > .monaco-toolbar > .monaco-action-bar > .actions-container > .action-item.command-center-center > .monaco-toolbar,
+.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center > .monaco-toolbar > .monaco-action-bar > .actions-container > .action-item.command-center-center > .monaco-toolbar > .monaco-action-bar,
+.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center > .monaco-toolbar > .monaco-action-bar > .actions-container > .action-item.command-center-center > .monaco-toolbar > .monaco-action-bar > .actions-container,
+.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center > .monaco-toolbar > .monaco-action-bar > .actions-container > .action-item.command-center-center .command-center-quick-pick {
+	border-radius: 9999px !important;
+}
+
+.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center > .monaco-toolbar > .monaco-action-bar > .actions-container > .action-item.command-center-center .command-center-quick-pick {
+	padding-inline: 16px !important;
+}
+
 /* Menubar */
 .monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .menubar {
 	/* move menubar above drag region as negative z-index on drag region cause greyscale AA */
